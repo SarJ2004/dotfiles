@@ -3,6 +3,7 @@
 *.log.*
 *.backup
 *.bak-*
+*.bak
 
 # machine-local / secrets
 .gitconfig.local
