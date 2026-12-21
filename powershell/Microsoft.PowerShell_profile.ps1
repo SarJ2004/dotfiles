@@ -11,7 +11,7 @@ function nfzf {
             Push-Location $path
             nvim .
             Pop-Location
-        } elseif (Test-Path $path -PathTPype Leaf) {
+        } elseif (Test-Path $path -PathType Leaf) {
             Push-Location (Split-Path $path -Parent)
             nvim $path
             Pop-Location

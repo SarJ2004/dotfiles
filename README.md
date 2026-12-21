@@ -4,7 +4,7 @@ Windows configs, symlinked from this repo into place.
 
 | Folder | What | Lives at |
 |---|---|---|
-| `vscode/` | settings, keybindings, snippets | `%APPDATA%\Code\User\` |
+| `vscode/` | settings, keybindings, snippets, extension list — **snapshot only**, see below | `%APPDATA%\Code\User\` |
 | `nvim/` | LazyVim config | `%LOCALAPPDATA%\nvim` |
 | `powershell/`, `windows-powershell/` | profiles (oh-my-posh `velvet`, PSReadLine, fzf helpers) | `~\Documents\…` |
 | `windows-terminal/` | Windows Terminal settings | `%LOCALAPPDATA%\Packages\Microsoft.WindowsTerminal_…\LocalState\` |
@@ -33,6 +33,12 @@ Edit configs normally — they're symlinks, so changes land in this repo. Then:
 ```powershell
 ~/dotfiles/sync.ps1      # commit, pull --rebase, push
 ```
+
+## VS Code
+
+VS Code's built-in Settings Sync is the source of truth; it is not symlinked.
+`sync.ps1` copies settings, keybindings, snippets and `code --list-extensions`
+into `vscode/` one-way, so the repo has a record without fighting Settings Sync.
 
 ## Not in the repo (per-machine)
 

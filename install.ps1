@@ -17,10 +17,8 @@ $ErrorActionPreference = 'Stop'
 $Repo = $PSScriptRoot
 
 # repo path  ->  live location
+# VS Code is NOT linked: Settings Sync owns it. sync.ps1 just snapshots it into vscode/.
 $Links = [ordered]@{
-  'vscode\settings.json'                               = "$env:APPDATA\Code\User\settings.json"
-  'vscode\keybindings.json'                            = "$env:APPDATA\Code\User\keybindings.json"
-  'vscode\snippets'                                    = "$env:APPDATA\Code\User\snippets"
   'nvim'                                               = "$env:LOCALAPPDATA\nvim"
   'powershell\Microsoft.PowerShell_profile.ps1'        = "$HOME\Documents\PowerShell\Microsoft.PowerShell_profile.ps1"
   'powershell\powershell.config.json'                  = "$HOME\Documents\PowerShell\powershell.config.json"
