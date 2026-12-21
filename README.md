@@ -18,6 +18,7 @@ each OS has its own linker: `install.ps1` on Windows, `install.sh` on Linux.
 | `winfetch/` | winfetch config | `~\.config\winfetch\` | — |
 | `zsh/` | shell: history, aliases, tool hooks | — | `~/.zshrc` |
 | `kitty/` | terminal | — | `~/.config/kitty` |
+| `tmux/` | tmux: prefix Ctrl+A (herdr keeps Ctrl+B), mouse, vim keys, Catppuccin bar | — | `~/.config/tmux/tmux.conf` |
 | `mise/` | user-level tools (neovim, lazygit, yazi, atuin, herdr…) | — | `~/.config/mise/config.toml` |
 | `bootstrap/` | `system.sh`: one-time root setup for the Debian homelab box | — | run with sudo |
 

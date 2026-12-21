@@ -16,6 +16,7 @@ LINKS=(
   "cava                          $HOME/.config/cava"
   "zsh/.zshrc                    $HOME/.zshrc"
   "kitty                         $HOME/.config/kitty"
+  "tmux/tmux.conf                $HOME/.config/tmux/tmux.conf"
   "mise/config.toml              $HOME/.config/mise/config.toml"
 )
 
