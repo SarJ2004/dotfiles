@@ -1,0 +1,13 @@
+# Global tools managed by mise  (~/dotfiles/mise)
+# Install or update everything listed here with:  mise install   /  mise upgrade
+# Add one with:  mise use -g <tool>@latest   (it gets written back to this file)
+
+[tools]
+neovim = "latest"       # LazyVim needs a newer Neovim than Debian ships
+tree-sitter = "latest"  # LazyVim's treesitter builds parsers with it
+node = "lts"            # many LSPs and Mason packages need Node
+starship = "latest"     # prompt (config: ~/.config/starship.toml)
+lazygit = "latest"      # git TUI:  lg
+yazi = "latest"         # file manager:  y
+atuin = "latest"        # searchable shell history:  Ctrl+R
+herdr = "latest"        # agent-aware terminal multiplexer
