@@ -1,0 +1,84 @@
+// Place your key bindings in this file to override the defaultsauto[]
+[
+  {
+    "key": "alt+q",
+    "command": "code-runner.run"
+  },
+  {
+    "key": "ctrl+alt+n",
+    "command": "-code-runner.run"
+  },
+  {
+    "key": "alt+a",
+    "command": "editor.action.toggleWordWrap"
+  },
+  {
+    "key": "alt+z",
+    "command": "-editor.action.toggleWordWrap"
+  },
+  {
+    "key": "shift+numpad_add",
+    "command": "extension.log",
+    "when": "editorTextFocus"
+  },
+  {
+    "key": "ctrl+shift+l",
+    "command": "-extension.log",
+    "when": "editorTextFocus"
+  },
+  {
+    "key": "ctrl+oem_7",
+    "command": "workbench.action.terminal.toggleTerminal",
+    "when": "terminal.active"
+  },
+  {
+    "key": "ctrl+oem_3",
+    "command": "-workbench.action.terminal.toggleTerminal",
+    "when": "terminal.active"
+  },
+  {
+    "key": "ctrl+h",
+    "command": "postman-for-vscode.request.open",
+    "when": "postman-for-vscode:sign-in && postman-for-vscode:workspaceId:isSet && !postman-for-vscode:block-workspace-level-commands"
+  },
+  {
+    "key": "unknown unknown",
+    "command": "-postman-for-vscode.request.open",
+    "when": "postman-for-vscode:sign-in && postman-for-vscode:workspaceId:isSet && !postman-for-vscode:block-workspace-level-commands"
+  },
+  {
+    "key": "ctrl+j",
+    "command": "workbench.action.toggleAuxiliaryBar",
+    "when": "!isAuxiliaryWindow && config.workbench.layoutControl.type == 'both' && config.workbench.sideBar.location == 'left' || !isAuxiliaryWindow && config.workbench.layoutControl.type == 'toggles' && config.workbench.sideBar.location == 'left'"
+  },
+  {
+    "key": "ctrl+alt+l",
+    "command": "workbench.view.extension.sqltoolsActivityBarContainer"
+  },
+  {
+    "key": "ctrl+alt+p",
+    "command": "workbench.view.extension.sidebar-panel"
+  },
+  {
+    "key": "alt+i",
+    "command": "workbench.panel.chat",
+    "when": "workbench.panel.chat.view.copilot.active"
+  },
+  {
+    "key": "ctrl+alt+i",
+    "command": "-workbench.panel.chat",
+    "when": "workbench.panel.chat.view.copilot.active"
+  },
+  {
+    "key": "shift+alt+j",
+    "command": "extension.removeAllComments"
+},
+{
+    "key": "shift+enter",
+    "command": "workbench.action.terminal.sendSequence",
+    "args": {
+        "text": "\u001b\r"
+    },
+    "when": "terminalFocus"
+}
+]

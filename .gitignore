@@ -1,0 +1,10 @@
+# logs / backups produced by apps writing into linked dirs
+*.log
+*.log.*
+*.backup
+*.bak-*
+
+# machine-local / secrets
+.gitconfig.local
+*.local
+.env

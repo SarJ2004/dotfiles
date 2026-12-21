@@ -1,0 +1,907 @@
+/* =================================================================== */
+/*  Enhanced Yasb Styles                                               */
+/* =================================================================== */
+
+/* --- Root Variables --- */
+:root {
+    /* --- Palette --- */
+    --bg-base: rgba(24, 28, 35, 0.78);
+    --bg-surface: rgba(36, 42, 52, 0.88);
+    --bg-elevated: rgba(44, 50, 64, 0.92);
+    --bg-panel: rgba(32, 37, 46, 0.82);
+    --bg-hover: rgba(138, 160, 187, 0.14);
+    --bg-active: rgba(138, 160, 187, 0.22);
+
+    --fg-primary: rgb(230, 232, 236);
+    --fg-secondary: rgba(200, 207, 220, 0.72);
+    --fg-dim: rgba(160, 170, 186, 0.48);
+
+    --accent: #7aa2f7;
+    --accent-alt: #bb9af7;
+    --accent-green: #9ece6a;
+    --accent-cyan: #73daca;
+    --accent-orange: #ff9e64;
+    --accent-red: #f7768e;
+    --accent-yellow: #e0af68;
+
+    --border-subtle: rgba(80, 92, 112, 0.35);
+    --border-strong: rgba(80, 92, 112, 0.55);
+    --focus-ring: rgba(122, 162, 247, 0.35);
+
+    --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 8px 28px rgba(0, 0, 0, 0.45);
+
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --icon-uniform-size: 15px;
+
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* --- Base --- */
+* {
+    font-size: 15px;
+    color: var(--fg-primary);
+    font-weight: 500;
+    font-family: "Segoe UI Variable", "Segoe UI", "JetBrainsMono NFP";
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    letter-spacing: 0.01em;
+}
+
+/* --- Bar --- */
+.yasb-bar {
+    background: var(--bg-base);
+    border-radius: 12px;
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-md);
+}
+
+/* --- Generic Widget --- */
+.widget {
+    padding: 0 7px;
+}
+
+.widget .label {
+    padding: 0 3px;
+}
+
+.icon {
+    font-size: var(--icon-uniform-size);
+}
+
+.widget,
+.widget .icon,
+.widget .label,
+.taskbar-widget .app-container,
+.apps-widget .label {
+    transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease, transform 0.2s var(--ease-out);
+}
+
+/* =================================================================== */
+/*  Container Pills  (apps, workspaces, layout)                         */
+/* =================================================================== */
+
+.apps-widget .widget-container,
+.komorebi-workspaces .widget-container,
+.komorebi-active-layout .widget-container,
+.glazewm-workspaces .widget-container,
+.glazewm-tiling-direction .widget-container {
+    /* background: var(--bg-panel); */
+    /* border-radius: var(--radius-lg); */
+    margin: 3px 0;
+    /* border: 1px solid var(--border-subtle); */
+    transition: border-color 0.2s ease;
+}
+
+.apps-widget .widget-container:hover,
+.komorebi-workspaces .widget-container:hover,
+.komorebi-active-layout .widget-container:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-sm);
+}
+
+/* =================================================================== */
+/*  Workspaces  (pill style)                                            */
+/* =================================================================== */
+
+.komorebi-workspaces,
+.glazewm-workspaces {
+    padding: 0 4px;
+}
+
+.komorebi-workspaces .offline-status,
+.glazewm-workspaces .offline-status {
+    color: var(--fg-dim);
+    font-size: 11px;
+    padding: 0 6px;
+    font-weight: 500;
+}
+
+.komorebi-workspaces .ws-btn,
+.glazewm-workspaces .ws-btn {
+    color: transparent;
+    width: 8px;
+    height: 8px;
+    background: var(--fg-dim);
+    border-radius: 4px;
+    margin: 0 3px;
+    font-size: 1px;
+    transition: all 0.2s var(--ease-out);
+}
+
+.komorebi-workspaces .ws-btn:hover,
+.glazewm-workspaces .ws-btn:hover {
+    background: var(--accent);
+    width: 12px;
+    border-radius: 6px;
+}
+
+.komorebi-workspaces .ws-btn.populated,
+.glazewm-workspaces .ws-btn.populated {
+    width: 8px;
+    height: 8px;
+    background: rgba(122, 162, 247, 0.45);
+    border-radius: 4px;
+    margin: 0 3px;
+    transition: all 0.2s var(--ease-out);
+}
+
+.komorebi-workspaces .ws-btn.populated:hover,
+.glazewm-workspaces .ws-btn.populated:hover {
+    background: var(--accent-green);
+    width: 14px;
+    border-radius: 6px;
+}
+
+.komorebi-workspaces .ws-btn.active,
+.glazewm-workspaces .ws-btn.active_populated,
+.glazewm-workspaces .ws-btn.active_empty {
+    background: var(--accent) !important;
+    color: transparent;
+    width: 28px;
+    height: 8px;
+    border-radius: 4px;
+    box-shadow: 0 0 6px rgba(122, 162, 247, 0.35);
+    animation: none;
+}
+
+@keyframes workspace-pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 4px rgba(122, 162, 247, 0.2);
+    }
+
+    50% {
+        box-shadow: 0 0 10px rgba(122, 162, 247, 0.45);
+    }
+}
+
+/* =================================================================== */
+/*  Apps Widget  — slightly tighter icon spacing                        */
+/* =================================================================== */
+
+.apps-widget {
+    padding: 0 3px;
+}
+
+.apps-widget .label {
+    font-size: 16px;
+    /* bumped from 15px */
+    padding: 1px 5px;
+    /* was 1px 6px — slightly less horizontal */
+    margin: 0 1px;
+    /* was 0 2px — less gap between icons */
+    color: var(--fg-primary);
+    border-radius: var(--radius-sm);
+    transition: color 0.2s ease, transform 0.15s var(--ease-out);
+}
+
+.apps-widget .widget-container .label {
+    min-width: 26px;
+    min-height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    margin: 0 2px;
+    /* was 0 3px */
+}
+
+.apps-widget .label:hover {
+    color: var(--accent);
+    background: var(--bg-hover);
+    transform: scale(1.1);
+}
+
+/* =================================================================== */
+/*  Komorebi Active Layout                                              */
+/* =================================================================== */
+
+.komorebi-active-layout {
+    padding: 0 6px;
+}
+
+.komorebi-active-layout .label {
+    font-weight: 600;
+    font-size: 12px;
+    padding-bottom: 2px;
+    color: var(--accent-alt);
+}
+
+/* =================================================================== */
+/*  GlazeWM Tiling Direction                                            */
+/* =================================================================== */
+
+.glazewm-tiling-direction {
+    background: transparent;
+    padding: 0;
+    margin: 3px 0;
+}
+
+.glazewm-tiling-direction .btn {
+    font-size: 14px;
+    width: 14px;
+    padding: 0 4px 0 10px;
+    color: var(--fg-primary);
+    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 2px;
+    border-radius: var(--radius-sm);
+    transition: background 0.15s ease;
+}
+
+.glazewm-tiling-direction .btn:hover {
+    background: var(--bg-hover);
+}
+
+/* =================================================================== */
+/*  Clock                                                               */
+/* =================================================================== */
+
+.clock-widget .label {
+    color: var(--fg-primary);
+    font-weight: 600;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+}
+
+/* =================================================================== */
+/*  Media                                                               */
+/* =================================================================== */
+
+.media-widget .label {
+    color: var(--fg-secondary);
+    font-weight: 500;
+}
+
+.clock-widget:hover .label,
+.media-widget:hover .label,
+.volume-widget:hover .label,
+.battery-widget:hover .label,
+.weather-widget:hover .label,
+.wifi-widget:hover .label {
+    color: var(--fg-primary);
+}
+
+/* =================================================================== */
+/*  Cava                                                                */
+/* =================================================================== */
+
+.cava-widget {
+    padding: 0 4px;
+}
+
+/* =================================================================== */
+/*  Power Menu                                                          */
+/* =================================================================== */
+
+.power-menu-widget .label {
+    font-size: 13px;
+    color: var(--fg-primary);
+    transition: color 0.2s ease;
+}
+
+.power-menu-widget .label:hover {
+    color: var(--accent-red);
+}
+
+.power-menu-popup,
+.power-menu-compact {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: 22px;
+    min-width: 460px;
+    min-height: 340px;
+    padding: 28px;
+    box-shadow: var(--shadow-lg);
+}
+
+.power-menu-overlay {
+    background-color: rgba(0, 0, 0, 0.28);
+}
+
+.power-menu-popup .profile-info,
+.power-menu-compact .profile-info,
+.power-menu-overlay .profile-info {
+    padding: 0 0 14px 0;
+    border-bottom: 1px solid var(--border-subtle);
+    margin-bottom: 14px;
+    background: transparent;
+}
+
+.power-menu-popup .profile-info .profile-avatar,
+.power-menu-compact .profile-info .profile-avatar,
+.power-menu-overlay .profile-info .profile-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 32px;
+    border: 1px solid var(--border-subtle);
+}
+
+.power-menu-popup .profile-info .profile-username,
+.power-menu-compact .profile-info .profile-username,
+.power-menu-overlay .profile-info .profile-username {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--fg-primary);
+    margin-top: 4px;
+}
+
+.power-menu-popup .profile-info .profile-account-type,
+.power-menu-compact .profile-info .profile-account-type,
+.power-menu-overlay .profile-info .profile-account-type {
+    font-size: 14px;
+    color: var(--fg-secondary);
+    margin-top: 6px;
+}
+
+.power-menu-popup .profile-info .profile-email,
+.power-menu-compact .profile-info .profile-email,
+.power-menu-overlay .profile-info .profile-email {
+    font-size: 13px;
+    color: var(--fg-dim);
+    margin-top: 4px;
+}
+
+.power-menu-popup .buttons,
+.power-menu-compact .buttons,
+.power-menu-overlay .buttons {
+    margin-top: 6px;
+}
+
+.power-menu-popup .button,
+.power-menu-compact .button,
+.power-menu-overlay .button,
+.power-menu-overlay QPushButton {
+    padding: 0;
+    min-width: 150px;
+    max-width: 170px;
+    min-height: 94px;
+    border-radius: 12px;
+    margin: 6px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 4px solid rgba(255, 255, 255, 0);
+}
+
+.power-menu-popup .button.hover,
+.power-menu-popup .button:hover,
+.power-menu-compact .button.hover,
+.power-menu-compact .button:hover,
+.power-menu-overlay .button.hover,
+.power-menu-overlay .button:hover,
+.power-menu-overlay QPushButton:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--border-subtle);
+}
+
+.power-menu-popup .button .icon,
+.power-menu-compact .button .icon,
+.power-menu-overlay .button .icon {
+    font-size: 28px;
+    color: var(--fg-secondary);
+}
+
+.power-menu-popup .button .label,
+.power-menu-compact .button .label,
+.power-menu-overlay .button .label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--fg-primary);
+}
+
+.power-menu-overlay QPushButton {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--fg-primary);
+}
+
+.power-menu-popup .button.shutdown .icon,
+.power-menu-compact .button.shutdown .icon,
+.power-menu-overlay .button.shutdown .icon {
+    color: var(--accent-red);
+}
+
+.power-menu-popup .button.restart .icon,
+.power-menu-compact .button.restart .icon,
+.power-menu-overlay .button.restart .icon {
+    color: var(--accent-orange);
+}
+
+.power-menu-popup .button.sleep .icon,
+.power-menu-popup .button.hibernate .icon,
+.power-menu-compact .button.sleep .icon,
+.power-menu-compact .button.hibernate .icon,
+.power-menu-overlay .button.sleep .icon,
+.power-menu-overlay .button.hibernate .icon {
+    color: var(--accent-cyan);
+}
+
+.power-menu-overlay .uptime {
+    font-size: 15px;
+    color: var(--fg-secondary);
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+/* =================================================================== */
+/*  Volume                                                              */
+/* =================================================================== */
+
+.volume-widget .icon {
+    color: var(--accent-cyan);
+    margin: 1px 3px 0 0;
+    /* was 2px */
+    font-size: var(--icon-uniform-size);
+    transition: color 0.2s ease;
+}
+
+.volume-widget .label {
+    color: var(--fg-secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+/* =================================================================== */
+/*  Battery                                                             */
+/* =================================================================== */
+
+.battery-widget .icon.charging {
+    color: var(--accent-green) !important;
+}
+
+.battery-widget .icon.charging.low {
+    color: var(--accent-orange) !important;
+}
+
+.battery-widget .icon.discharging {
+    color: var(--fg-primary);
+}
+
+.battery-widget .icon {
+    font-size: var(--icon-uniform-size);
+    margin-right: 3px;
+    /* was 2px */
+}
+
+.battery-widget .icon.low {
+    color: var(--accent-red) !important;
+}
+
+.battery-widget .icon.critical {
+    color: var(--accent-red) !important;
+    animation: blink 1s infinite;
+}
+
+.battery-widget .label {
+    color: var(--fg-secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.3;
+    }
+}
+
+/* =================================================================== */
+/*  Brightness                                                          */
+/* =================================================================== */
+
+.brightness-widget .icon {
+    color: var(--accent-yellow);
+    font-size: var(--icon-uniform-size);
+    transition: color 0.2s ease;
+}
+
+/* =================================================================== */
+/*  WiFi                                                                */
+/* =================================================================== */
+
+.wifi-widget .icon {
+    color: var(--accent-green);
+    font-size: var(--icon-uniform-size);
+    transition: color 0.2s ease;
+}
+
+/* =================================================================== */
+/*  Weather                                                             */
+/* =================================================================== */
+
+.weather-widget .icon {
+    font-size: var(--icon-uniform-size);
+    margin: 0 3px 0 0;
+    /* was 2px */
+    color: var(--accent-cyan);
+}
+
+.weather-widget .label {
+    color: var(--fg-secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+/* =================================================================== */
+/*  Right-side widgets — comfortable spacing, no cramping               */
+/* =================================================================== */
+
+.container-right .widget {
+    padding: 0 7px;
+    /* was 0 6px */
+    margin: 0 2px;
+    /* NEW — separates each widget cleanly */
+    border-radius: var(--radius-sm);
+}
+
+.container-right .widget .icon:hover {
+    color: var(--fg-primary);
+}
+
+.container-right .widget:hover {
+    background: var(--bg-hover);
+}
+
+/* =================================================================== */
+/*  Taskbar — no border, clean look, proper app spacing                 */
+/* =================================================================== */
+
+.taskbar-widget {
+    padding: 0;
+    margin: 0;
+    border: none;
+}
+
+.taskbar-widget .widget-container {
+    background: transparent;
+    /* was bg-surface — removed the box */
+    border-radius: var(--radius-lg);
+    border: none;
+    /* REMOVED border — was border-subtle */
+    margin: 3px 0;
+    padding: 0 4px;
+}
+
+.taskbar-widget .app-container {
+    padding: 5px 10px;
+    /* was 9px */
+    margin: 1px 5px;
+    /* was 1px 6px */
+    min-height: 27px;
+    border-radius: 9px;
+    border: 1px solid transparent;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.taskbar-widget .app-container+.app-container {
+    margin-left: 6px;
+    /* was 8px — tighter but still distinct */
+}
+
+.taskbar-widget .app-container:hover {
+    background: var(--bg-hover);
+    border-color: var(--border-subtle);
+}
+
+.taskbar-widget .app-container.running {
+    background: rgba(122, 162, 247, 0.06);
+}
+
+.taskbar-widget .app-container.foreground {
+    background: rgba(122, 162, 247, 0.14);
+    border-color: var(--focus-ring);
+    box-shadow: 0 0 8px rgba(122, 162, 247, 0.18);
+}
+
+.taskbar-widget .app-container.flashing {
+    animation: taskbar-flash 1s ease-in-out infinite;
+}
+
+.taskbar-widget .app-container .app-icon {
+    font-size: 16px;
+}
+
+.taskbar-widget .app-container .app-title {
+    padding-left: 6px;
+    color: var(--fg-primary);
+    font-weight: 600;
+    font-size: 12px;
+}
+
+@keyframes taskbar-flash {
+
+    0%,
+    100% {
+        background: rgba(247, 118, 142, 0.12);
+    }
+
+    50% {
+        background: rgba(247, 118, 142, 0.28);
+    }
+}
+
+.taskbar-preview {
+    border-radius: var(--radius-md);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+}
+
+.taskbar-preview.flashing {
+    border-color: rgba(247, 118, 142, 0.4);
+}
+
+.taskbar-preview .header {
+    padding-top: 4px;
+    padding-bottom: 8px;
+}
+
+.taskbar-preview .header .title {
+    color: var(--fg-primary);
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.taskbar-preview .close-button {
+    color: var(--fg-secondary);
+    font-size: 18px;
+    background: transparent;
+    border: none;
+    min-width: 22px;
+    min-height: 22px;
+    border-radius: var(--radius-sm);
+}
+
+.taskbar-preview .close-button:hover {
+    color: #ffffff;
+    background: rgba(247, 118, 142, 0.85);
+}
+
+/* =================================================================== */
+/*  Systray                                                             */
+/* =================================================================== */
+
+.systray {
+    border: none;
+    margin-right: 0;
+    /* was -2px */
+    margin-left: 2px;
+    display: flex;
+    align-items: center;
+}
+
+.systray .unpinned-container {
+    border-radius: var(--radius-sm);
+    padding: 2px;
+}
+
+.systray .pinned-container {
+    background: transparent;
+    padding: 2px;
+}
+
+.systray .button {
+    margin: 0 2px;
+    color: var(--fg-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-sm);
+    min-width: 21px;
+    min-height: 21px;
+    font-size: var(--icon-uniform-size);
+    transition: background 0.15s ease;
+}
+
+.systray .button:hover {
+    background: var(--bg-hover);
+    color: var(--fg-primary);
+}
+
+.systray .unpinned-visibility-btn {
+    border-radius: var(--radius-sm);
+    font-size: 16px;
+    min-width: 20px;
+    min-height: 21px;
+}
+
+.systray .unpinned-visibility-btn:hover {
+    background: var(--bg-hover);
+}
+
+.systray-popup {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 6px;
+}
+
+.systray-popup .button {
+    border-radius: var(--radius-sm);
+    padding: 8px;
+    font-size: var(--icon-uniform-size);
+}
+
+.systray-popup .button:hover {
+    background: var(--bg-hover);
+}
+
+/* =================================================================== */
+/*  Whkd                                                                */
+/* =================================================================== */
+
+.whkd-widget {
+    padding: 0 6px;
+}
+
+.whkd-widget .icon {
+    font-size: 14px;
+    color: var(--fg-primary);
+}
+
+/* =================================================================== */
+/*  Wallpapers                                                          */
+/* =================================================================== */
+
+.wallpapers-widget .icon {
+    color: var(--accent-alt);
+    font-size: 14px;
+    transition: color 0.2s ease;
+}
+
+.wallpapers-gallery-window {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    margin: 0;
+    border-radius: var(--radius-md);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: var(--shadow-lg);
+}
+
+.wallpapers-gallery-buttons {
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--fg-secondary);
+    border: 1px solid var(--border-subtle);
+    font-size: 13px;
+    padding: 8px 0;
+    border-radius: var(--radius-sm);
+    margin: 0 8px 6px 8px;
+    width: 600px;
+    transition: all 0.15s ease;
+}
+
+.wallpapers-gallery-buttons:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--fg-primary);
+}
+
+.wallpapers-gallery-image {
+    border: 3px solid transparent;
+    border-radius: var(--radius-md);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wallpapers-gallery-image:hover {
+    border: 3px solid var(--accent);
+    box-shadow: 0 0 12px rgba(122, 162, 247, 0.25);
+}
+
+.wallpapers-gallery-image.focused {
+    border: 3px solid var(--accent);
+    box-shadow: 0 0 16px rgba(122, 162, 247, 0.35);
+}
+
+/* =================================================================== */
+/*  Traffic                                                             */
+/* =================================================================== */
+
+.traffic-widget .label {
+    color: var(--fg-secondary);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+}
+
+.traffic-widget:hover .label {
+    color: var(--fg-primary);
+}
+
+.traffic-menu {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    min-width: 290px;
+}
+
+.traffic-menu .header {
+    border-bottom: 1px solid var(--border-subtle);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.traffic-menu .header .title {
+    color: var(--fg-primary);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px;
+}
+
+.traffic-menu .reset-button {
+    border-radius: var(--radius-sm);
+}
+
+.traffic-menu .reset-button:hover {
+    background: var(--bg-hover);
+}
+
+/* =================================================================== */
+/*  Uptime                                                              */
+/* =================================================================== */
+
+.uptime {
+    font-size: 13px;
+    margin-bottom: 10px;
+    color: var(--fg-primary);
+    font-weight: 600;
+}
+
+/* =================================================================== */
+/*  Vertical rhythm                                                     */
+/* =================================================================== */
+
+.wifi-widget,
+.brightness-widget,
+.systray {
+    margin-top: 1px;
+}
+
+/* =================================================================== */
+/*  Widget container transitions                                        */
+/* =================================================================== */
+
+.widget-container {
+    transition: box-shadow 0.25s var(--ease-out);
+}
+
+/* =================================================================== */
+/*  Tooltips                                                            */
+/* =================================================================== */
+
+QToolTip {
+    background: var(--bg-elevated);
+    color: var(--fg-primary);
+    border: 1px solid var(--focus-ring);
+    border-radius: var(--radius-sm);
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 500;
+    box-shadow: var(--shadow-sm);
+}
